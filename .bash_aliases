@@ -14,6 +14,7 @@
 # `mimir -w <name> <command>` targets a specific worktree from anywhere.
 
 MIMIR_REPO="$HOME/mimir-stuff/mimir"
+KELDA_DIR="$HOME/mimir-stuff/kelda"
 MIMIR_MAIN_WORKTREE="develop"
 MIMIR_BASE_BRANCH="develop"
 
@@ -327,7 +328,7 @@ _mimir_help() {
   echo
   echo "--------------------------mimir development--------------------------"
   echo "  --go, --find, -f               Go to the worktree root"
-  echo "  --go-kelda, --find-kelda, -fk  Go to clients/kelda in the worktree"
+  echo "  --go-kelda, --find-kelda, -fk  Go to the kelda dir (~/mimir-stuff/kelda)"
   echo "  --open, --code, -o             Open the worktree in Visual Studio Code"
   echo "  --config, -c, --setting, -s    Configure mimir stacks and sub-system (writes the shared .env)"
   echo "  --run, -r [serve2 args]        Run mimir app (Vue 3), e.g. 'mimir -r --no-schedule'"
@@ -465,7 +466,7 @@ function mimir() {
       ;;
     # go to kelda path in terminal
     --go-kelda | --find-kelda | -fk)
-      cd "$root/clients/kelda"
+      cd "$KELDA_DIR"
       ;;
 
     # Open mimir in VS code
