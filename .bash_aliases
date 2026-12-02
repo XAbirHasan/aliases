@@ -232,8 +232,16 @@ _mimir_worktree_new() {
     return 1
   fi
 
-  _mimir_log "Fetching origin..."
-  git -C "$MIMIR_REPO" fetch --prune origin || return 1
+  # Fetch only the refs we need (the branch, if it exists on origin, plus the base)
+  # instead of every remote branch.
+  local refspecs=("+refs/heads/$base:refs/remotes/origin/$base")
+  if git -C "$MIMIR_REPO" ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null 2>&1; then
+    refspecs+=("+refs/heads/$branch:refs/remotes/origin/$branch")
+    _mimir_log "Fetching origin/$branch and origin/$base..."
+  else
+    _mimir_log "Fetching origin/$base..."
+  fi
+  git -C "$MIMIR_REPO" fetch origin "${refspecs[@]}" || return 1
 
   if git -C "$MIMIR_REPO" show-ref --verify --quiet "refs/heads/$branch"; then
     _mimir_log "Checking out existing local branch '$branch'"
